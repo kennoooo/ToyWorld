@@ -9,7 +9,6 @@ namespace ToyWorld
 {
     public partial class ProductEditWindow : Window
     {
-        /// <summary>Признак открытого окна редактирования: второе окно открыть нельзя.</summary>
         public static bool IsOpened { get; private set; }
 
         private readonly Products editedProduct;
@@ -28,7 +27,6 @@ namespace ToyWorld
             {
                 Title = "Добавление товара — ООО «МирИгрушек»";
                 HeaderTextBlock.Text = "Добавление нового товара";
-                // ID при добавлении не отображается, он вычисляется автоматически
                 IdLabel.Visibility = Visibility.Collapsed;
                 IdTextBox.Visibility = Visibility.Collapsed;
                 PhotoImage.Source = ImageHelper.LoadPlaceholder();
@@ -53,7 +51,6 @@ namespace ToyWorld
             SupplierComboBox.ItemsSource = Core.DB.Suppliers.OrderBy(s => s.SupplierName).ToList();
         }
 
-        /// <summary>Подгружает в поля формы данные выбранного товара из БД.</summary>
         private void FillFields()
         {
             IdTextBox.Text = editedProduct.ProductId.ToString();
@@ -98,7 +95,6 @@ namespace ToyWorld
             return decimal.TryParse(text, NumberStyles.Number, new CultureInfo("ru-RU"), out value);
         }
 
-        /// <summary>Проверяет все поля формы и сохраняет товар в БД.</summary>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             List<string> errors = new List<string>();
@@ -220,7 +216,6 @@ namespace ToyWorld
 
                 Core.DB.SaveChanges();
 
-                // при замене фото старый файл удаляется из папки приложения
                 if (savedPhoto != null)
                 {
                     DbHelper.DeletePhotoIfUnused(oldPhoto, product.ProductId);
@@ -242,7 +237,6 @@ namespace ToyWorld
             DialogResult = false;
         }
 
-        /// <summary>Единица измерения по названию; если такой ещё нет в справочнике — создаётся.</summary>
         private static Units GetOrCreateUnit(string name)
         {
             Units unit = Core.DB.Units.FirstOrDefault(u => u.UnitName == name);
@@ -255,7 +249,6 @@ namespace ToyWorld
             return unit;
         }
 
-        /// <summary>Производитель по названию; если его ещё нет в справочнике — создаётся новый.</summary>
         private static Manufacturers GetOrCreateManufacturer(string name)
         {
             Manufacturers manufacturer = Core.DB.Manufacturers.FirstOrDefault(m => m.ManufacturerName == name);
